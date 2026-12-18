@@ -1,21 +1,28 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
 
-const BASE = "https://rbxbrfewaxvhvlntxhuv.supabase.co/storage/v1/object/public/Month%20Gifs";
+// The GIFs live in Base44's own file storage, in the ADHDone app's files, which
+// shows the same celebration (Dec 18 2026). Before that they sat on a free
+// Supabase project, which Supabase pauses after a week of low activity, and a
+// paused project serves nothing. Each is a byte-for-byte copy. They are read
+// from the plain "files" address on purpose: the "images" address answered
+// "image is invalid" for five of these big GIFs until something else had
+// fetched them first.
+const BASE = "https://media.base44.com/files/public/68dd79726fce6eca73056b9b";
 
 const MONTH_CONFIG = {
-  1:  { gif: BASE+"/1%20Month%20one.gif",    textColor: "#ffffff", textTop: "78%" },
-  2:  { gif: BASE+"/2%20Month%20two.gif",    textColor: "#12027b", textTop: "79%" },
-  3:  { gif: BASE+"/3%20Month%20three.gif",  textColor: "#000000", textTop: "76%" },
-  4:  { gif: BASE+"/4%20Month%20four.gif",   textColor: "#ffffff", textTop: "78%" },
-  5:  { gif: BASE+"/5%20Month%20five.gif",   textColor: "#ffffff", textTop: "79%" },
-  6:  { gif: BASE+"/6%20Month%20six.gif",    textColor: "#ff8200", textTop: "79%" },
-  7:  { gif: BASE+"/7%20Month%20seven.gif",  textColor: "#ffffff", textTop: "80%" },
-  8:  { gif: BASE+"/8%20Month%20eight.gif",  textColor: "#12027b", textTop: "79%" },
-  9:  { gif: BASE+"/9%20Month%20nine.gif",   textColor: "#ffffff", textTop: "77%" },
-  10: { gif: BASE+"/10%20Month%20ten.gif",   textColor: "#000000", textTop: "79%" },
-  11: { gif: BASE+"/11%20Month%20eleven.gif",textColor: "#ff8200", textTop: "79%" },
-  12: { gif: BASE+"/12%20Month%20twelve.gif",textColor: "#ffffff", textTop: "79%" },
+  1:  { gif: BASE+"/764f69efe27f14683ebe6587730e559f_goal-month-01.gif",    textColor: "#ffffff", textTop: "78%" },
+  2:  { gif: BASE+"/08d7aa91039f58a36c87c38978a8bde4_goal-month-02.gif",    textColor: "#12027b", textTop: "79%" },
+  3:  { gif: BASE+"/b4660a5ea22d98d6ff9ce97107144928_goal-month-03.gif",  textColor: "#000000", textTop: "76%" },
+  4:  { gif: BASE+"/56a9a16ddb089edccd88e03712613ac3_goal-month-04.gif",   textColor: "#ffffff", textTop: "78%" },
+  5:  { gif: BASE+"/9d014ec3d197d0c2fd910910e232122d_goal-month-05.gif",   textColor: "#ffffff", textTop: "79%" },
+  6:  { gif: BASE+"/4ea4a2b1bd31f676df87f3b9353cef29_goal-month-06.gif",    textColor: "#ff8200", textTop: "79%" },
+  7:  { gif: BASE+"/6333904bebc5d5ae4e5bf4f378b1a33d_goal-month-07.gif",  textColor: "#ffffff", textTop: "80%" },
+  8:  { gif: BASE+"/89ce19f2936675398750c5d9efaef5bb_goal-month-08.gif",  textColor: "#12027b", textTop: "79%" },
+  9:  { gif: BASE+"/90bee31fa01d31c807644311195b43ae_goal-month-09.gif",   textColor: "#ffffff", textTop: "77%" },
+  10: { gif: BASE+"/00f43d2eb8e85a4cf8fd247b5530bab1_goal-month-10.gif",   textColor: "#000000", textTop: "79%" },
+  11: { gif: BASE+"/4b49948d152ee7501d44fc5f365e8371_goal-month-11.gif",textColor: "#ff8200", textTop: "79%" },
+  12: { gif: BASE+"/726bddffa1c72442c9823d2fc69d1d80_goal-month-12.gif",textColor: "#ffffff", textTop: "79%" },
 };
 
 function buildBatches(steps) {
